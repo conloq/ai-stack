@@ -215,7 +215,7 @@ Regra prática: `AGENTS.md` curto e específico. O que muda a cada sprint fica n
 
 ### Skills do projeto
 
-Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenação; este repositório de referência não contém esses procedimentos. O catálogo abaixo foi conferido em 02/11/2026 contra o `main` do repositório de coordenação, commit `ce22145` (18 skills). Atualize este catálogo quando uma mudança publicada alterar nomes ou responsabilidades.
+Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenação; este repositório de referência não contém esses procedimentos. O catálogo abaixo foi conferido em 17/12/2026 contra o `main` do repositório de coordenação, commit `4584cc6` (17 skills). As `fatec-gaps*` são cópias sem alteração das skills do repositório `fatec-skills`, travadas em `tools/upstream-locks.json`; as regras próprias do Mash ficam em `docs/processo/overlay-gaps-mash.md` e `docs/processo/revisao-entrega-mash.md`. Atualize este catálogo quando uma mudança publicada alterar nomes ou responsabilidades.
 
 Há duas origens de skill, e elas não se misturam:
 
@@ -226,13 +226,12 @@ Há duas origens de skill, e elas não se misturam:
 
 | Skill | Quando usar |
 |---|---|
-| `gaps` | organizar o trabalho e encaminhar criação, refinamento ou divisão de issues pelo fluxo GAPS |
-| `gaps-agile-governance` | interpretar regra do curso GAPS e suas exceções |
-| `gaps-dor-board-checklist` | validar uma issue, checar se está pronta ou cumpre o DoR |
-| `issue-validation-stamp` | reutilizar, invalidar ou registrar uma validação anterior |
-| `github-board-audit-cycle` | auditar o board inteiro |
-| `github-projects-v2-ops` | aplicar escrita em Issues e no Project |
-| `project-work-planning` | planejar trabalho quando nenhum fluxo específico do projeto é responsável |
+| `fatec-gaps` | planejar e organizar o trabalho: épicos em histórias, novas issues, critérios de aceite, Sprint Planning e MoSCoW |
+| `fatec-gaps-governanca` | interpretar regra do curso GAPS e citar a aula de onde ela vem |
+| `fatec-gaps-dor` | validar uma issue, checar se está pronta ou cumpre o DoR |
+| `fatec-gaps-carimbo` | reutilizar, invalidar ou registrar uma validação anterior |
+| `fatec-gaps-auditoria-board` | auditar o board inteiro |
+| `fatec-gaps-github-projects` | aplicar escrita em Issues e no Project |
 
 #### GitHub, PR e entrega
 
@@ -242,7 +241,7 @@ Há duas origens de skill, e elas não se misturam:
 | `code-review` | revisar mudança de código |
 | `ci-watch-loop` | acompanhar os checks de CI do HEAD atual até uma conclusão verificável |
 | `mash-branch-protection-gh-cli` | conferir ou aplicar proteção de branch |
-| `delivery-quality-gate` | comparar uma entrega com a issue, o código e as evidências disponíveis |
+| `fatec-gaps-entrega` | comparar uma entrega com a issue, o código e as evidências disponíveis, e auditar o PR |
 
 #### API e contratos
 
@@ -608,7 +607,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 | Item | Recomendação |
 |---|---|
 | Harness | OMP; OpenCode como alternativa |
-| Skills do projeto | `mash-contrato-api` antes de escrever rota, `code-review` antes do merge, `delivery-quality-gate` para verificar a entrega, `ci-watch-loop` |
+| Skills do projeto | `mash-contrato-api` antes de escrever rota, `code-review` antes do merge, `fatec-gaps-entrega` para verificar a entrega, `ci-watch-loop` |
 | Skills externas | `nodejs-backend-patterns`, `api-and-interface-design`, `mysql`, `sequelize`, `security-review` |
 | Disciplina de código | Ponytail em `full`; `/ponytail-review` antes do merge |
 | Ferramentas | GitHub e GitHub CLI, a issue da rota como contrato, migrations do Sequelize (`npm run db:migrate`) |
