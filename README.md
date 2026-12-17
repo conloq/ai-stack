@@ -76,6 +76,7 @@ Esta é a fonte única dos links. As seções seguintes descrevem papel e classi
 | Ferramenta | Site | Documentação | Repositório oficial |
 |---|---|---|---|
 | `npx skills` (CLI) | https://skills.sh/ | https://github.com/vercel-labs/skills/tree/main/docs | https://github.com/vercel-labs/skills |
+| localskills.sh (registro das skills do projeto) | https://localskills.sh/ | https://www.npmjs.com/package/@localskills/cli | Repositório público oficial: não encontrado/confirmado |
 
 A especificação aberta seguida pelas skills, comum aos agentes, está em https://agentskills.io.
 
@@ -214,7 +215,7 @@ Regra prática: `AGENTS.md` curto e específico. O que muda a cada sprint fica n
 
 ### Skills do projeto
 
-Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenação; este repositório de referência não contém esses procedimentos. O catálogo abaixo foi conferido em 02/11/2026 contra o `main` do repositório de coordenação, commit `ce22145` (18 skills). Atualize este catálogo quando uma mudança publicada alterar nomes ou responsabilidades.
+Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenação; este repositório de referência não contém esses procedimentos. O catálogo abaixo foi conferido em 17/12/2026 contra o `main` do repositório de coordenação, commit `4584cc6` (17 skills). As `fatec-gaps*` são cópias sem alteração das skills do repositório `fatec-skills`, travadas em `tools/upstream-locks.json`; as regras próprias do Mash ficam em `docs/processo/overlay-gaps-mash.md` e `docs/processo/revisao-entrega-mash.md`. Atualize este catálogo quando uma mudança publicada alterar nomes ou responsabilidades.
 
 Há duas origens de skill, e elas não se misturam:
 
@@ -225,13 +226,12 @@ Há duas origens de skill, e elas não se misturam:
 
 | Skill | Quando usar |
 |---|---|
-| `gaps` | organizar o trabalho e encaminhar criação, refinamento ou divisão de issues pelo fluxo GAPS |
-| `gaps-agile-governance` | interpretar regra do curso GAPS e suas exceções |
-| `gaps-dor-board-checklist` | validar uma issue, checar se está pronta ou cumpre o DoR |
-| `issue-validation-stamp` | reutilizar, invalidar ou registrar uma validação anterior |
-| `github-board-audit-cycle` | auditar o board inteiro |
-| `github-projects-v2-ops` | aplicar escrita em Issues e no Project |
-| `project-work-planning` | planejar trabalho quando nenhum fluxo específico do projeto é responsável |
+| `fatec-gaps` | planejar e organizar o trabalho: épicos em histórias, novas issues, critérios de aceite, Sprint Planning e MoSCoW |
+| `fatec-gaps-governanca` | interpretar regra do curso GAPS e citar a aula de onde ela vem |
+| `fatec-gaps-dor` | validar uma issue, checar se está pronta ou cumpre o DoR |
+| `fatec-gaps-carimbo` | reutilizar, invalidar ou registrar uma validação anterior |
+| `fatec-gaps-auditoria-board` | auditar o board inteiro |
+| `fatec-gaps-github-projects` | aplicar escrita em Issues e no Project |
 
 #### GitHub, PR e entrega
 
@@ -241,7 +241,7 @@ Há duas origens de skill, e elas não se misturam:
 | `code-review` | revisar mudança de código |
 | `ci-watch-loop` | acompanhar os checks de CI do HEAD atual até uma conclusão verificável |
 | `mash-branch-protection-gh-cli` | conferir ou aplicar proteção de branch |
-| `delivery-quality-gate` | comparar uma entrega com a issue, o código e as evidências disponíveis |
+| `fatec-gaps-entrega` | comparar uma entrega com a issue, o código e as evidências disponíveis, e auditar o PR |
 
 #### API e contratos
 
@@ -265,6 +265,62 @@ Há duas origens de skill, e elas não se misturam:
 | `graphify` | consultar o grafo de conhecimento gerado em `graphify-out/` |
 
 O `graphify` está em validação: a CLI está instalada e o grafo existe, mas a adoção como índice oficial do projeto ainda não foi decidida. Enquanto a validação não termina, o caminho de leitura que não depende dele é o código e `docs/codebase/`. GitNexus e CodeGraph não fazem parte do stack e não têm seção neste documento.
+
+### Skills no localskills.sh
+
+As skills do projeto e as externas recomendadas na seção 17 também estão publicadas no [localskills.sh](https://localskills.sh/), na pasta `mash/`. As internas ficam em `mash/<área>` e as externas em `mash/externas/<área>`; as tags repetem o caminho da pasta. A cópia foi feita em 16/12/2026 a partir do `main` do repositório de coordenação e de `conloq/frontend`. A fonte continua sendo o repositório: quando uma skill muda lá, a versão no localskills é republicada com `localskills push`.
+
+Instalação de uma skill: `npx @localskills/cli install <slug>`. As skills estão privadas; abrir um link exige acesso ao workspace.
+
+#### Skills do projeto
+
+| Skill | Pasta |
+|---|---|
+| [`mash-contrato-api`](https://localskills.sh/s/4uanVMIQfM) | `mash/api` |
+| [`mash-pen-mcp`](https://localskills.sh/s/TsGjuO3A08) | `mash/design` |
+| [`article-academic-review`](https://localskills.sh/s/tkhPWG0RTx) | `mash/docs` |
+| [`docs-state-canonical`](https://localskills.sh/s/zSoZnqucgI) | `mash/docs` |
+| [`mash-handoff-pessoa`](https://localskills.sh/s/vtn1FWBHrR) | `mash/docs` |
+| [`mash-texto-sem-slop`](https://localskills.sh/s/ZNwfZizzbV) | `mash/docs` |
+| [`ci-watch-loop`](https://localskills.sh/s/7JUFCK31kU) | `mash/github` |
+| [`code-review`](https://localskills.sh/s/KcRkEteuar) | `mash/github` |
+| [`coordenacao-commit-seguro`](https://localskills.sh/s/bqdcw20Fww) | `mash/github` |
+| [`mash-branch-protection-gh-cli`](https://localskills.sh/s/pvZl7sdM0V) | `mash/github` |
+| [`fatec-gaps`](https://localskills.sh/s/nlecbS57t7) | `mash/processo` |
+| [`fatec-gaps-auditoria-board`](https://localskills.sh/s/1mKC7xePKt) | `mash/processo` |
+| [`fatec-gaps-carimbo`](https://localskills.sh/s/hmViZQCS5I) | `mash/processo` |
+| [`fatec-gaps-dor`](https://localskills.sh/s/Kr6oz06q6T) | `mash/processo` |
+| [`fatec-gaps-entrega`](https://localskills.sh/s/VSym3T1Kzz) | `mash/processo` |
+| [`fatec-gaps-github-projects`](https://localskills.sh/s/2MjL7Sznn0) | `mash/processo` |
+| [`fatec-gaps-governanca`](https://localskills.sh/s/V1imumuBqA) | `mash/processo` |
+
+#### Skills externas
+
+| Skill | Pasta |
+|---|---|
+| [`latex-paper-en`](https://localskills.sh/s/0g1yruTR4V) | `mash/externas/artigo` |
+| [`pdf`](https://localskills.sh/s/XsZ3zc1jOY) | `mash/externas/artigo` |
+| [`api-and-interface-design`](https://localskills.sh/s/UrPM9X4yWP) | `mash/externas/backend` |
+| [`mysql`](https://localskills.sh/s/UDl75hGRVD) | `mash/externas/backend` |
+| [`nodejs-backend-patterns`](https://localskills.sh/s/2BQXZ1kTly) | `mash/externas/backend` |
+| [`security-review`](https://localskills.sh/s/jgoZo1s1b9) | `mash/externas/backend` |
+| [`sequelize`](https://localskills.sh/s/4uBRooALAm) | `mash/externas/backend` |
+| [`figma-design-to-code`](https://localskills.sh/s/ToY8wtx2PU) | `mash/externas/design` |
+| [`figma-use`](https://localskills.sh/s/jEnLlE1A0U) | `mash/externas/design` |
+| [`web-quality-audit`](https://localskills.sh/s/oss87osTYA) | `mash/externas/design` |
+| [`documentation`](https://localskills.sh/s/f66jvwTvzx) | `mash/externas/docs` |
+| [`documentation-and-adrs`](https://localskills.sh/s/l80JFy5Pa4) | `mash/externas/docs` |
+| [`docx`](https://localskills.sh/s/0hE29sSZTA) | `mash/externas/docs` |
+| [`accessibility`](https://localskills.sh/s/zH3ooeD0h0) | `mash/externas/frontend` |
+| [`tailwind-4-docs`](https://localskills.sh/s/9r3Iylmt3B) | `mash/externas/frontend` |
+| [`web-design-guidelines`](https://localskills.sh/s/8NEDNQWf45) | `mash/externas/frontend` |
+| [`webapp-testing`](https://localskills.sh/s/g92R7ObyXl) | `mash/externas/frontend` |
+| [`ponytail`](https://localskills.sh/s/1OFF6r4Cib) | `mash/externas/ponytail` |
+| [`ponytail-audit`](https://localskills.sh/s/BlqzzaaJvc) | `mash/externas/ponytail` |
+| [`ponytail-debt`](https://localskills.sh/s/sURx0oDUxP) | `mash/externas/ponytail` |
+| [`ponytail-gain`](https://localskills.sh/s/qTNh1mHX0T) | `mash/externas/ponytail` |
+| [`ponytail-help`](https://localskills.sh/s/CjrEgvvd6E) | `mash/externas/ponytail` |
+| [`ponytail-review`](https://localskills.sh/s/KyoNCmtkkz) | `mash/externas/ponytail` |
 
 ### Disciplina de código: Ponytail
 
@@ -551,7 +607,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 | Item | Recomendação |
 |---|---|
 | Harness | OMP; OpenCode como alternativa |
-| Skills do projeto | `mash-contrato-api` antes de escrever rota, `code-review` antes do merge, `delivery-quality-gate` para verificar a entrega, `ci-watch-loop` |
+| Skills do projeto | `mash-contrato-api` antes de escrever rota, `code-review` antes do merge, `fatec-gaps-entrega` para verificar a entrega, `ci-watch-loop` |
 | Skills externas | `nodejs-backend-patterns`, `api-and-interface-design`, `mysql`, `sequelize`, `security-review` |
 | Disciplina de código | Ponytail em `full`; `/ponytail-review` antes do merge |
 | Ferramentas | GitHub e GitHub CLI, a issue da rota como contrato, migrations do Sequelize (`npm run db:migrate`) |
@@ -859,6 +915,7 @@ Ferramenta sem repositório público oficial confirmado entra com essa ressalva 
 - Alternativa open source: https://opencode.ai/docs/
 - Skills do projeto: `.agents/skills/`
 - Skills externas: https://skills.sh/
+- Skills publicadas no localskills: seção 4, "Skills no localskills.sh"
 - Disciplina de código: https://ponytail.dev/
 - MCP: https://modelcontextprotocol.io/docs
 - Índice de código: https://github.com/Graphify-Labs/graphify
