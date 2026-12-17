@@ -76,6 +76,7 @@ Esta é a fonte única dos links. As seções seguintes descrevem papel e classi
 | Ferramenta | Site | Documentação | Repositório oficial |
 |---|---|---|---|
 | `npx skills` (CLI) | https://skills.sh/ | https://github.com/vercel-labs/skills/tree/main/docs | https://github.com/vercel-labs/skills |
+| localskills.sh (registro das skills do projeto) | https://localskills.sh/ | https://www.npmjs.com/package/@localskills/cli | Repositório público oficial: não encontrado/confirmado |
 
 A especificação aberta seguida pelas skills, comum aos agentes, está em https://agentskills.io.
 
@@ -265,6 +266,62 @@ Há duas origens de skill, e elas não se misturam:
 | `graphify` | consultar o grafo de conhecimento gerado em `graphify-out/` |
 
 O `graphify` está em validação: a CLI está instalada e o grafo existe, mas a adoção como índice oficial do projeto ainda não foi decidida. Enquanto a validação não termina, o caminho de leitura que não depende dele é o código e `docs/codebase/`. GitNexus e CodeGraph não fazem parte do stack e não têm seção neste documento.
+
+### Skills no localskills.sh
+
+As skills do projeto e as externas recomendadas na seção 17 também estão publicadas no [localskills.sh](https://localskills.sh/), na pasta `mash/`. As internas ficam em `mash/<área>` e as externas em `mash/externas/<área>`; as tags repetem o caminho da pasta. A cópia foi feita em 16/12/2026 a partir do `main` do repositório de coordenação e de `conloq/frontend`. A fonte continua sendo o repositório: quando uma skill muda lá, a versão no localskills é republicada com `localskills push`.
+
+Instalação de uma skill: `npx @localskills/cli install <slug>`. As skills estão privadas; abrir um link exige acesso ao workspace.
+
+#### Skills do projeto
+
+| Skill | Pasta |
+|---|---|
+| [`mash-contrato-api`](https://localskills.sh/s/4uanVMIQfM) | `mash/api` |
+| [`mash-pen-mcp`](https://localskills.sh/s/TsGjuO3A08) | `mash/design` |
+| [`article-academic-review`](https://localskills.sh/s/tkhPWG0RTx) | `mash/docs` |
+| [`docs-state-canonical`](https://localskills.sh/s/zSoZnqucgI) | `mash/docs` |
+| [`mash-handoff-pessoa`](https://localskills.sh/s/vtn1FWBHrR) | `mash/docs` |
+| [`mash-texto-sem-slop`](https://localskills.sh/s/ZNwfZizzbV) | `mash/docs` |
+| [`ci-watch-loop`](https://localskills.sh/s/7JUFCK31kU) | `mash/github` |
+| [`code-review`](https://localskills.sh/s/KcRkEteuar) | `mash/github` |
+| [`coordenacao-commit-seguro`](https://localskills.sh/s/bqdcw20Fww) | `mash/github` |
+| [`mash-branch-protection-gh-cli`](https://localskills.sh/s/pvZl7sdM0V) | `mash/github` |
+| [`fatec-gaps`](https://localskills.sh/s/nlecbS57t7) | `mash/processo` |
+| [`fatec-gaps-auditoria-board`](https://localskills.sh/s/1mKC7xePKt) | `mash/processo` |
+| [`fatec-gaps-carimbo`](https://localskills.sh/s/hmViZQCS5I) | `mash/processo` |
+| [`fatec-gaps-dor`](https://localskills.sh/s/Kr6oz06q6T) | `mash/processo` |
+| [`fatec-gaps-entrega`](https://localskills.sh/s/VSym3T1Kzz) | `mash/processo` |
+| [`fatec-gaps-github-projects`](https://localskills.sh/s/2MjL7Sznn0) | `mash/processo` |
+| [`fatec-gaps-governanca`](https://localskills.sh/s/V1imumuBqA) | `mash/processo` |
+
+#### Skills externas
+
+| Skill | Pasta |
+|---|---|
+| [`latex-paper-en`](https://localskills.sh/s/0g1yruTR4V) | `mash/externas/artigo` |
+| [`pdf`](https://localskills.sh/s/XsZ3zc1jOY) | `mash/externas/artigo` |
+| [`api-and-interface-design`](https://localskills.sh/s/UrPM9X4yWP) | `mash/externas/backend` |
+| [`mysql`](https://localskills.sh/s/UDl75hGRVD) | `mash/externas/backend` |
+| [`nodejs-backend-patterns`](https://localskills.sh/s/2BQXZ1kTly) | `mash/externas/backend` |
+| [`security-review`](https://localskills.sh/s/jgoZo1s1b9) | `mash/externas/backend` |
+| [`sequelize`](https://localskills.sh/s/4uBRooALAm) | `mash/externas/backend` |
+| [`figma-design-to-code`](https://localskills.sh/s/ToY8wtx2PU) | `mash/externas/design` |
+| [`figma-use`](https://localskills.sh/s/jEnLlE1A0U) | `mash/externas/design` |
+| [`web-quality-audit`](https://localskills.sh/s/oss87osTYA) | `mash/externas/design` |
+| [`documentation`](https://localskills.sh/s/f66jvwTvzx) | `mash/externas/docs` |
+| [`documentation-and-adrs`](https://localskills.sh/s/l80JFy5Pa4) | `mash/externas/docs` |
+| [`docx`](https://localskills.sh/s/0hE29sSZTA) | `mash/externas/docs` |
+| [`accessibility`](https://localskills.sh/s/zH3ooeD0h0) | `mash/externas/frontend` |
+| [`tailwind-4-docs`](https://localskills.sh/s/9r3Iylmt3B) | `mash/externas/frontend` |
+| [`web-design-guidelines`](https://localskills.sh/s/8NEDNQWf45) | `mash/externas/frontend` |
+| [`webapp-testing`](https://localskills.sh/s/g92R7ObyXl) | `mash/externas/frontend` |
+| [`ponytail`](https://localskills.sh/s/1OFF6r4Cib) | `mash/externas/ponytail` |
+| [`ponytail-audit`](https://localskills.sh/s/BlqzzaaJvc) | `mash/externas/ponytail` |
+| [`ponytail-debt`](https://localskills.sh/s/sURx0oDUxP) | `mash/externas/ponytail` |
+| [`ponytail-gain`](https://localskills.sh/s/qTNh1mHX0T) | `mash/externas/ponytail` |
+| [`ponytail-help`](https://localskills.sh/s/CjrEgvvd6E) | `mash/externas/ponytail` |
+| [`ponytail-review`](https://localskills.sh/s/KyoNCmtkkz) | `mash/externas/ponytail` |
 
 ### Disciplina de código: Ponytail
 
@@ -859,6 +916,7 @@ Ferramenta sem repositório público oficial confirmado entra com essa ressalva 
 - Alternativa open source: https://opencode.ai/docs/
 - Skills do projeto: `.agents/skills/`
 - Skills externas: https://skills.sh/
+- Skills publicadas no localskills: seção 4, "Skills no localskills.sh"
 - Disciplina de código: https://ponytail.dev/
 - MCP: https://modelcontextprotocol.io/docs
 - Índice de código: https://github.com/Graphify-Labs/graphify
