@@ -1,10 +1,13 @@
 # Stack de ferramentas e IA do projeto
 
-Referência única do stack de ferramentas do projeto: harnesses de código, skills, fluxo no GitHub, artigo científico, documentação, design, frontend, backend, catálogos de modelos gratuitos, agregadores, gateways, provedores e modelos locais.
+Referência única do stack de ferramentas do projeto: ADEs, harnesses de código, skills, fluxo no GitHub, artigo científico, documentação, design, frontend, backend, catálogos de modelos gratuitos, agregadores, gateways, provedores e modelos locais.
 
 **Última verificação de links:** 24/10/2026.
-**Última revisão do conteúdo:** 02/11/2026.
+**Última revisão do conteúdo:** 31/12/2026 (ADEs e agentes de programação; o restante é de 02/11/2026).
 **Escopo:** documentação. Este arquivo descreve ferramentas; não configura nenhuma delas.
+**Para instalar e configurar:** [GUIA-INSTALACAO.md](GUIA-INSTALACAO.md).
+
+> **Recomendação da equipe (31/12/2026):** Orca para backend, frontend e design; Oleafly para o artigo. Nada aqui é obrigatório: cada pessoa pode usar a ferramenta que preferir, desde que siga o [fluxo do time](https://github.com/conloq/.github/blob/main/FLUXO.md).
 
 ## Sumário
 
@@ -38,7 +41,8 @@ As ferramentas do projeto se dividem em camadas com papéis diferentes. Confundi
 
 | Camada | O que faz | Exemplos no projeto |
 |---|---|---|
-| Harness | conduz a conversa, edita arquivos, executa comandos e chama ferramentas | OMP, OpenCode, Freebuff, Kilo Code |
+| ADE | abre o projeto, roda o agente e separa cada tarefa em uma pasta | Orca, Delta |
+| Harness | conduz a conversa, edita arquivos, executa comandos e chama ferramentas | Claude Code, Codex, Copilot CLI, OMP, OpenCode, Freebuff, Kilo Code |
 | Contexto do agente | dão regra, procedimento, ferramenta e índice ao agente | `.agents/skills/`, `AGENTS.md`, MCP, `docs/codebase/` |
 | Fluxo de trabalho | organiza demanda, revisão e entrega | GitHub, Issues, Pull Requests, Projects |
 | Produção de conteúdo | pesquisa, escrita, design | Elicit, Oleafly, Pen.dev, Figma |
@@ -64,12 +68,15 @@ Esta é a fonte única dos links. As seções seguintes descrevem papel e classi
 
 | Ferramenta | Site | Documentação | Repositório oficial |
 |---|---|---|---|
+| Orca (ADE) | https://orca.dev/ | https://www.orca.dev/docs | https://github.com/stablyai/orca |
+| Delta (ADE) | https://delta.dev/ | https://delta.dev/docs/installation | Repositório público oficial: não encontrado/confirmado |
 | OMP (Oh My Pi) | https://omp.sh/ | https://omp.sh/docs | https://github.com/can1357/oh-my-pi |
 | OpenCode | https://opencode.ai/ | https://opencode.ai/docs/ | https://github.com/sst/opencode |
 | Freebuff | https://freebuff.com/ | Documentação pública dedicada: não encontrada/confirmada (o repositório e o blog de lançamento descrevem o uso) | https://github.com/CodebuffAI/freebuff |
 | Kilo Code | https://kilo.ai/ | https://kilo.ai/docs | https://github.com/Kilo-Org/kilocode |
 | Codex | https://openai.com/codex/ | https://platform.openai.com/docs/codex | https://github.com/openai/codex |
 | Claude Code | https://claude.com/product/claude-code | https://code.claude.com/docs/en/overview | https://github.com/anthropics/claude-code (issues e documentação; o código não é aberto) |
+| GitHub Copilot CLI | https://github.com/features/copilot/cli | https://docs.github.com/en/copilot/how-tos/copilot-cli | https://github.com/github/copilot-cli |
 
 ### Skills
 
@@ -143,9 +150,33 @@ Configuração de MCP por harness: OMP em https://omp.sh/docs/mcp e OpenCode em 
 
 ## 3. Harnesses e agentes de programação
 
-### OMP (Oh My Pi): harness principal
+### Orca: ADE recomendado
 
-Harness principal do projeto para desenvolvimento diário. É um fork do Pi com foco em código, mantido em código aberto, e cobre:
+Programa recomendado para backend, frontend e design. O Orca não traz modelo próprio: ele roda o agente que a pessoa já usa e cria uma pasta separada (worktree) para cada tarefa.
+
+- roda no Windows, macOS e Linux; gratuito e de código aberto (MIT);
+- aceita Claude Code, Codex, GitHub Copilot CLI, OMP, OpenCode e outros;
+- cria a tarefa a partir de uma issue e abre o PR, usando o login do GitHub CLI;
+- permite clicar em um elemento da tela e enviar a anotação ao agente, o que atende o design;
+- por padrão libera o agente para agir sem perguntar: a recomendação é trocar para "Ask for approval".
+
+O trabalho em equipe continua por issue, branch e PR. Passo a passo no [guia de instalação](GUIA-INSTALACAO.md).
+
+### Delta: ADE alternativo
+
+Alternativa para quando várias pessoas precisarem conversar com o mesmo agente ao vivo. Está em beta, pede conta Zed e aceita Claude e Codex como agentes externos.
+
+### Claude Code, Codex e Copilot CLI: agentes recomendados
+
+A escolha segue a conta que cada pessoa já tem:
+
+- **Claude Code:** para quem tem plano pago do Claude. No Orca, use a opção "Claude"; a "Claude Agent Teams" gasta mais cota e não serve para convidar colegas.
+- **Codex:** para quem tem conta do ChatGPT; a conta gratuita tem uso limitado.
+- **GitHub Copilot CLI:** para quem não tem nenhuma das duas. O Copilot Student é gratuito para estudante verificado, com cota de uso e modelo automático.
+
+### OMP (Oh My Pi): opção para quem já usa
+
+Harness adotado antes da recomendação do Orca. Continua válido, sozinho ou dentro do Orca. É um fork do Pi com foco em código, mantido em código aberto, e cobre:
 
 - uso de skills e regras do repositório;
 - MCPs e ferramentas externas;
@@ -154,11 +185,11 @@ Harness principal do projeto para desenvolvimento diário. É um fork do Pi com 
 - operações de GitHub;
 - code review.
 
-Toda decisão de fluxo do projeto pressupõe este harness. As skills da seção 4 foram escritas para ele.
+As skills da seção 4 ficam em `.agents/skills/`, caminho que ele lê direto. O fluxo do projeto não depende de um harness específico.
 
-### OpenCode: principal alternativa open source
+### OpenCode: alternativa open source
 
-Alternativa principal ao harness para quem não usa OMP, com o mesmo papel no fluxo. Recursos relevantes:
+Alternativa de código aberto, sozinha ou dentro do Orca. Recursos relevantes:
 
 - BYOK, com a chave do próprio usuário;
 - suporte a múltiplos provedores;
@@ -184,13 +215,6 @@ Classificação: **coding agent alternativo com BYOK e Auto Free**.
 - aceita chave própria de provedor;
 - o modo Auto Free (`kilo-auto/free`) escolhe automaticamente entre os modelos gratuitos disponíveis no momento;
 - a seleção automática depende do catálogo do dia, não de uma lista fixa.
-
-### Codex e Claude Code
-
-Ferramentas especializadas e complementares. Não são o harness principal do projeto e não substituem o fluxo descrito na seção 5.
-
-- Codex: agente de código em terminal, com integração à conta OpenAI.
-- Claude Code: agente de código em terminal, com integração à conta Anthropic.
 
 ## 4. Contexto do agente
 
@@ -219,7 +243,7 @@ Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenaç�
 
 Há duas origens de skill, e elas não se misturam:
 
-- **Skills do projeto:** procedimentos versionados em `.agents/skills/` no repositório de coordenação; esta seção resume nomes e usos.
+- **Skills do projeto:** procedimentos versionados em `.agents/skills/` no repositório de coordenação; esta seção resume nomes e usos. Lá, `.claude/skills/` tem um link para cada uma, e o Claude Code as encontra. O Back-End não traz nenhuma e o frontend traz só a `mash-pen-mcp`: nesses repositórios, quem implementa segue o `AGENTS.md` do repositório e a issue.
 - **Skills externas:** vêm de repositórios de terceiros e são instaladas pelo CLI `npx skills`. O procedimento, os alvos e a coleção recomendada por área estão na seção 18.
 
 #### Processo, board e priorização
@@ -378,7 +402,7 @@ O GitHub é a fonte de verdade do projeto. Toda mudança nasce e termina nele.
 | Milestones | agrupamento por ciclo de entrega |
 | Labels | tipo, escopo e prioridade |
 | GitHub Projects | status, sprint, área e estimativa |
-| Code review | revisão por par, obrigatória antes do merge |
+| Code review | revisão por par, opcional desde 13/12/2026; o CI verde é obrigatório onde existe |
 | Critérios de aceite | condição objetiva para considerar a issue concluída |
 | Dependências | vínculo entre issues que impede começar antes |
 | Merge | integração na branch principal, com histórico preservado |
@@ -404,12 +428,12 @@ Três ferramentas, três papéis distintos. Não são intercambiáveis:
 | Ferramenta | Papel |
 |---|---|
 | Elicit | pesquisa científica e revisão de literatura |
-| Oleafly | workspace principal para escrita acadêmica com BYOK |
+| Oleafly | workspace recomendado para escrita acadêmica, com IA opcional |
 | OpenPrism | alternativa self-hosted no estilo Prism |
 
 **Elicit = pesquisa.** Busca e organiza literatura, apoia a revisão de trabalhos relacionados e a extração de dados de artigos. Não é onde o texto é escrito.
 
-**Oleafly = escrita acadêmica.** Workspace local-first para LaTeX, Typst e Markdown, com bibliografia, compilação, histórico e IA opcional com chave própria. É a ferramenta principal de redação.
+**Oleafly = escrita acadêmica.** Workspace local-first para LaTeX, Typst e Markdown, com bibliografia, compilação e histórico. A IA é opcional: usa chave própria ou um agente da seção 3, como Claude Code, Codex ou Copilot CLI. É a ferramenta recomendada para a redação; a instalação está no [guia](GUIA-INSTALACAO.md#5-oleafly-para-o-artigo).
 
 **OpenPrism = workspace self-hosted.** Implementação aberta inspirada no Prism, com edição LaTeX, pré-visualização de PDF e assistência de IA local. Serve quando o requisito é rodar a escrita em infraestrutura própria ou manter o conteúdo fora de serviço de terceiro.
 
@@ -453,7 +477,7 @@ Issue -> requisito -> design aprovado -> implementação -> testes -> browser QA
 
 Ferramentas principais:
 
-- OMP;
+- Orca com o agente de cada um;
 - Pen.dev;
 - Figma;
 - skills de `.agents/skills/`;
@@ -472,7 +496,7 @@ Redesenhar tela sem necessidade é regressão, não melhoria. Quando a mudança 
 
 Ferramentas principais:
 
-- OMP;
+- Orca com o agente de cada um;
 - GitHub;
 - testes automatizados;
 - documentação da API;
@@ -583,7 +607,7 @@ Modelo local é fallback e laboratório, não substituto automático de provedor
 
 A ordem abaixo evita depender de um único fornecedor e mantém o custo previsível:
 
-1. **Harness:** OMP. Se indisponível, OpenCode.
+1. **Harness:** o agente da conta que a pessoa tem (seção 3). Se indisponível, OMP ou OpenCode.
 2. **Coding gratuito:** Freebuff ou Kilo Code em Auto Free.
 3. **Gateway:** LiteLLM como endpoint único, com fallback configurado entre provedores.
 4. **Provedor:** Gemini, Groq e Z.ai como primeira camada; NVIDIA NIM, Cloudflare Workers AI e OpenRouter como segunda.
@@ -598,15 +622,15 @@ Regras:
 
 ## 17. Recomendação por área
 
-A stack da seção 19 é uma só. O que muda por área é a combinação de harness, skills e ferramentas, e o portão que a entrega precisa atravessar antes do merge ou da publicação.
+A stack da seção 19 é uma só. O que muda por área é a combinação de ADE, agente, skills e ferramentas, e o portão que a entrega precisa atravessar antes do merge ou da publicação.
 
-Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivos-fonte no repositório de coordenação), skills externas opcionais, ferramentas e portão de entrega. As skills externas só entram depois do procedimento da seção 18.
+Cada bloco abaixo tem a mesma estrutura: ADE e agente, skills do projeto (com arquivos-fonte no repositório de coordenação), skills externas opcionais, ferramentas e portão de entrega. As skills externas só entram depois do procedimento da seção 18.
 
 ### Backend
 
 | Item | Recomendação |
 |---|---|
-| Harness | OMP; OpenCode como alternativa |
+| ADE e agente | Orca com o agente da conta de cada um (seção 3) |
 | Skills do projeto | `mash-contrato-api` antes de escrever rota, `code-review` antes do merge, `fatec-gaps-entrega` para verificar a entrega, `ci-watch-loop` |
 | Skills externas | `nodejs-backend-patterns`, `api-and-interface-design`, `mysql`, `sequelize`, `security-review` |
 | Disciplina de código | Ponytail em `full`; `/ponytail-review` antes do merge |
@@ -617,7 +641,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 
 | Item | Recomendação |
 |---|---|
-| Harness | OMP; OpenCode como alternativa |
+| ADE e agente | Orca com o agente da conta de cada um (seção 3) |
 | Skills do projeto | `code-review`, `mash-contrato-api` para o consumo da API, `ci-watch-loop` |
 | Skills externas | `tailwind-4-docs`, `accessibility`, `web-design-guidelines`, `webapp-testing` |
 | Disciplina de código | Ponytail em `full`; `/ponytail-review` antes do merge |
@@ -628,7 +652,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 
 | Item | Recomendação |
 |---|---|
-| Harness | OMP com MCP |
+| ADE e agente | Orca, com a anotação na tela, e o agente da conta de cada um |
 | Skills do projeto | nenhuma específica de design; a decisão vive na issue de design |
 | Skills externas | `figma-use`, `figma-design-to-code`, `web-design-guidelines`, `web-quality-audit`, `accessibility` |
 | Ferramentas | Pen.dev para design agentic, Figma para colaboração e handoff |
@@ -638,7 +662,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 
 | Item | Recomendação |
 |---|---|
-| Harness | OMP |
+| ADE e agente | Oleafly, com agente opcional da seção 3 |
 | Skills do projeto | `article-academic-review` |
 | Skills externas | `latex-paper-en`, `pdf` |
 | Ferramentas | Elicit para pesquisa, Oleafly para escrita com BYOK, OpenPrism para escrita self-hosted |
@@ -648,7 +672,7 @@ Cada bloco abaixo tem a mesma estrutura: harness, skills do projeto (com arquivo
 
 | Item | Recomendação |
 |---|---|
-| Harness | OMP |
+| ADE e agente | Orca com o agente da conta de cada um |
 | Skills do projeto | `docs-state-canonical`, `mash-texto-sem-slop`, `mash-handoff-pessoa` |
 | Skills externas | `documentation-and-adrs`, `documentation`, `docx` quando o entregável for Word |
 | Ferramentas | GitHub como fonte canônica, `docs/codebase/`, `handoff-deposito/` com PDF gerado por `tools/handoff-pdf.py` |
@@ -672,6 +696,7 @@ O CLI instala skill de terceiro no diretório do agente. Ele não escreve o cont
 | OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
 | Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
 | Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot CLI | `github-copilot` | `.agents/skills/` | `~/.agents/skills/` |
 | Kilo Code | `kilo` | `.agents/skills/` | `~/.kilo/skills/` |
 | Cline | `cline` | `.agents/skills/` | `~/.agents/skills/` |
 | Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
@@ -720,7 +745,7 @@ O padrão é symlink: uma cópia canônica e links por agente. `--copy` existe p
 
 ### Instalação por área
 
-Os comandos abaixo usam o alvo `pi`, que grava onde o OMP lê, e o escopo global, para não alterar o repositório. Todos os nomes e repositórios foram conferidos no catálogo em 24/10/2026.
+Os comandos abaixo usam o alvo `pi`, que grava onde o OMP lê, e o escopo global, para não alterar o repositório. Em outro agente, troque `pi` pelo nome da tabela acima, como `claude-code` ou `codex`. Todos os nomes e repositórios foram conferidos no catálogo em 24/10/2026.
 
 Backend:
 
@@ -840,8 +865,9 @@ Depois de instalar como plugin, abrir sessão nova e rodar `/ponytail full`. O p
 
 | Frente | Ferramenta |
 |---|---|
-| Desenvolvimento | OMP |
-| Alternativa de desenvolvimento | OpenCode |
+| ADE: backend, frontend e design | Orca |
+| Agente | Claude Code, Codex ou Copilot CLI, conforme a conta |
+| Alternativas de agente | OMP e OpenCode |
 | Skills do projeto | `.agents/skills/` |
 | Skills externas | `npx skills` |
 | Disciplina de código | Ponytail |
@@ -868,11 +894,11 @@ Essa é a stack suficiente para o projeto. O resto é alternativa, experimento o
 
 | Ferramenta | Alternativa a | Quando faz sentido |
 |---|---|---|
-| OpenCode | OMP | preferência por harness open source com BYOK |
+| Delta | Orca | várias pessoas na mesma conversa com o agente, ao vivo |
+| OMP | Claude Code | quem já usa, ou quer harness open source |
+| OpenCode | Claude Code | preferência por harness open source com BYOK |
 | Freebuff | harness pago | tarefa de código sem custo, com modelo do dia |
 | Kilo Code | harness pago | IDE ou CLI com Auto Free e chave própria |
-| Codex | OMP | tarefa pontual com a conta OpenAI |
-| Claude Code | OMP | tarefa pontual com a conta Anthropic |
 | Starry | Pen.dev | exploração de UI com exportação de código |
 | Doop | Figma | canvas aberto com agente via MCP |
 | Paper | Figma | ideação visual rápida |
@@ -911,8 +937,9 @@ Ferramenta sem repositório público oficial confirmado entra com essa ressalva 
 
 ## 23. Links rápidos
 
-- Harness principal: https://omp.sh/docs
-- Alternativa open source: https://opencode.ai/docs/
+- Instalação e configuração: [GUIA-INSTALACAO.md](GUIA-INSTALACAO.md)
+- ADE recomendado: https://www.orca.dev/docs
+- Agentes open source: https://omp.sh/docs e https://opencode.ai/docs/
 - Skills do projeto: `.agents/skills/`
 - Skills externas: https://skills.sh/
 - Skills publicadas no localskills: seção 4, "Skills no localskills.sh"
