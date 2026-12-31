@@ -9,7 +9,7 @@ Passo a passo para quem quiser usar as ferramentas recomendadas pela equipe. **�
 | Quem | Programa recomendado | Seções |
 |---|---|---|
 | Backend, frontend e design | **Orca**, com uma IA de terminal dentro dele | 1, 2, 3 e 4 |
-| Artigo | **Oleafly**, com IA opcional | 5 (e a 2, se quiser IA) |
+| Artigo | **Oleafly**, com IA opcional | Git da 1, depois a 5 (e a 2, se quiser IA) |
 
 O **Orca** é um ADE: um programa que abre o projeto, roda a IA e cria uma pasta separada para cada tarefa. Ele não é uma IA e não inclui uma: usa a conta que você já tem. O **Oleafly** faz esse papel para texto em LaTeX. Os dois são gratuitos e de código aberto.
 
@@ -19,7 +19,7 @@ Os comandos abaixo são para Windows, no PowerShell. Para macOS e Linux, siga o 
 
 ## 1. Preparar o computador
 
-Quem vai usar só o Oleafly pode pular para a seção 5.
+Quem vai usar só o Oleafly precisa apenas do Git: rode a primeira linha abaixo, abra outra janela e vá para a seção 5. Para usar o Codex no Oleafly, instale também o Node.js (terceira linha).
 
 ```powershell
 winget install --id Git.Git -e --source winget
@@ -151,7 +151,7 @@ A IA recebe o elemento certo do código, e não só um print ([instruções](htt
 4. Clique com o botão direito no arquivo principal e escolha **Set as main document**. Para os artefatos do PI, é `artefatos/artefatos.tex`.
 5. Compile com **Ctrl+Enter** antes de editar, para confirmar que está tudo certo.
 
-**Pendente para o artigo:** o repositório tem hoje só o [PDF do artigo](https://github.com/conloq/documentation/tree/main/artigo). Os arquivos `.tex`, `.bib` e as imagens precisam entrar na pasta `artigo/`, por PR, para o passo 4 valer também para ele. Até lá, importe o `.zip` do projeto LaTeX.
+**Pendente para o artigo:** o repositório tem hoje só o [PDF do artigo](https://github.com/conloq/documentation/tree/main/artigo). Os arquivos `.tex`, `.bib` e as imagens precisam entrar na pasta `artigo/`, por PR, para o passo 4 valer também para ele. Até lá, dá para importar o `.zip` do projeto LaTeX para escrever e compilar, mas essa cópia não fica ligada ao repositório: **Commit & Push** não envia nada para `conloq/documentation`. Para enviar, copie os arquivos alterados para o projeto importado pelo Git.
 
 ### Enviar uma alteração
 

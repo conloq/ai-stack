@@ -243,7 +243,7 @@ Os arquivos das skills ficam em `.agents/skills/` no repositório de coordenaç�
 
 Há duas origens de skill, e elas não se misturam:
 
-- **Skills do projeto:** procedimentos versionados em `.agents/skills/` no repositório de coordenação; esta seção resume nomes e usos.
+- **Skills do projeto:** procedimentos versionados em `.agents/skills/` no repositório de coordenação; esta seção resume nomes e usos. Lá, `.claude/skills/` tem um link para cada uma, e o Claude Code as encontra. O Back-End não traz nenhuma e o frontend traz só a `mash-pen-mcp`: nesses repositórios, quem implementa segue o `AGENTS.md` do repositório e a issue.
 - **Skills externas:** vêm de repositórios de terceiros e são instaladas pelo CLI `npx skills`. O procedimento, os alvos e a coleção recomendada por área estão na seção 18.
 
 #### Processo, board e priorização
@@ -402,7 +402,7 @@ O GitHub é a fonte de verdade do projeto. Toda mudança nasce e termina nele.
 | Milestones | agrupamento por ciclo de entrega |
 | Labels | tipo, escopo e prioridade |
 | GitHub Projects | status, sprint, área e estimativa |
-| Code review | revisão por par, obrigatória antes do merge |
+| Code review | revisão por par, opcional desde 13/12/2026; o CI verde é obrigatório onde existe |
 | Critérios de aceite | condição objetiva para considerar a issue concluída |
 | Dependências | vínculo entre issues que impede começar antes |
 | Merge | integração na branch principal, com histórico preservado |
@@ -696,6 +696,7 @@ O CLI instala skill de terceiro no diretório do agente. Ele não escreve o cont
 | OpenCode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
 | Claude Code | `claude-code` | `.claude/skills/` | `~/.claude/skills/` |
 | Codex | `codex` | `.agents/skills/` | `~/.agents/skills/` |
+| GitHub Copilot CLI | `github-copilot` | `.agents/skills/` | `~/.agents/skills/` |
 | Kilo Code | `kilo` | `.agents/skills/` | `~/.kilo/skills/` |
 | Cline | `cline` | `.agents/skills/` | `~/.agents/skills/` |
 | Cursor | `cursor` | `.agents/skills/` | `~/.cursor/skills/` |
